@@ -201,6 +201,17 @@ Lo medido y lo que el dueño corrigió, para no repetir errores. Fecha y fuente 
   letra sin bloques repetidos, elegir la versión de ABC con notas más cerca de las sílabas y partir el verso largo
   con marcadores `% Nombre` (2026-10-24).
 - Componer ignora la tonalidad y el BPM del estilo: el piloto de NTP pidió F#m 192 y salió D mayor 125 (2026-10-24).
+- Pilotos navideños (2026-12-04, `input/navidad_driver.js`). La cabecera `X/T/M/L/Q/V/K` del ABC se escribió antes de
+  componer, con `Keep` activo. Las 22 composiciones salieron en la tonalidad y el BPM pedidos (Bb 88 y D 124). Cada
+  composición tarda unos 9 s.
+  - Letras con coros distintos entre sí (sin bloques repetidos):
+    - «Luces de diciembre» (10 secciones): los nombres coincidieron en 1 de 6 semillas (la 601), con notas y sílabas a
+      ±5 en todas.
+    - «Volver en diciembre»: en 16 semillas YuE2 nunca escribió `% Bridge` para un puente con letra `(instrumental)`;
+      siempre lo llamó `interlude`, en el mismo lugar. Basta con renombrar ese marcador.
+  - El último compás del interludio lleva casi siempre 4-5 notas: es la anacrusa del coro siguiente, no voz sobre el
+    solo.
+  - El `Outro` de una sola línea salió con 0-1 notas en 9 de 16 semillas.
 
 ## Gusto del dueño (por artista)
 

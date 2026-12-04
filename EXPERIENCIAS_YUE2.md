@@ -215,5 +215,9 @@ Lo medido y lo que el dueño corrigió, para no repetir errores. Fecha y fuente 
 
 ## Gusto del dueño (por artista)
 
+- Raúl Mora (bolero navideño): la voz de la toma 1 de «Volver en diciembre» está aprobada ("Está bien Raúl", dueño,
+  2026-12-04). Se hizo sin LoRA, con el estilo de la ficha palabra por palabra, Bb 88, semilla de composición 301 y
+  semilla de render 60. Es la canción concepto del álbum; de sus tokens sale el LoRA `hz3_raul_mora` (disparador
+  `raul_mora`, 0.6).
 - Cali Moshi: verso con métrica y rima constantes, juegos de palabras, mezcla de líneas cantadas y medio habladas; sin
   secciones enteras de melodía libre; final compuesto, sin fade (2026-10-16).

@@ -101,7 +101,11 @@ const ASSISTANT_TOOLS = [
 ];
 
 const $ = (id) => document.getElementById(id);
-const clientId = crypto.randomUUID();
+// crypto.randomUUID exists only in secure contexts (localhost or https); over a LAN or ZeroTier address
+// it is missing, so the ids come from getRandomValues, which every context has.
+const uuid = () => crypto.randomUUID ? crypto.randomUUID()
+  : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16));
+const clientId = uuid();
 
 let project = newProject();
 let album = { name: DEFAULT_ALBUM, styles: [], chat: [], log: [] };
@@ -682,7 +686,7 @@ function songVoice() {
   const register = median === null ? null
     : Object.entries(REGISTERS).reduce((best, entry) => Math.abs(entry[1].center - median) < Math.abs(best[1].center - median) ? entry : best)[0];
   const named = project.lora?.trigger?.replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
-  const style = { id: crypto.randomUUID().slice(0, 8), name: (named || `Voice of ${project.name || "the song"}`).slice(0, 60), kind: "singer", text };
+  const style = { id: uuid().slice(0, 8), name: (named || `Voice of ${project.name || "the song"}`).slice(0, 60), kind: "singer", text };
   if (register) style.register = register;
   if (project.lora) style.lora = { ...project.lora };
   return style;
@@ -1316,7 +1320,7 @@ async function runAction(action) {
       if (!name) throw new Error("style without a name");
       const kind = STYLE_KINDS[action.kind] ? action.kind : "singer";
       let style = album.styles.find((item) => item.name.toLowerCase() === name.toLowerCase());
-      if (!style) album.styles.push(style = { id: crypto.randomUUID().slice(0, 8) });
+      if (!style) album.styles.push(style = { id: uuid().slice(0, 8) });
       Object.assign(style, { name, kind, text: String(action.text ?? "").trim() });
       if (kind === "singer" && REGISTERS[action.register]) style.register = action.register;
       await saveAlbum();
@@ -4486,7 +4490,7 @@ async function init() {
   $("close-styles").onclick = () => $("styles").close();
   $("add-song-voice").onclick = guard(addSongVoice);
   $("add-style").onclick = guard(async () => {
-    album.styles.push({ id: crypto.randomUUID().slice(0, 8), name: `Singer ${album.styles.length + 1}`, kind: "singer", text: "" });
+    album.styles.push({ id: uuid().slice(0, 8), name: `Singer ${album.styles.length + 1}`, kind: "singer", text: "" });
     await saveAlbum();
     drawStyles();
   });

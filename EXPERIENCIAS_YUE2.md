@@ -212,6 +212,11 @@ Lo medido y lo que el dueño corrigió, para no repetir errores. Fecha y fuente 
   - El último compás del interludio lleva casi siempre 4-5 notas: es la anacrusa del coro siguiente, no voz sobre el
     solo.
   - El `Outro` de una sola línea salió con 0-1 notas en 9 de 16 semillas.
+- «Grano por grano» (El Estratega Maestro, 2026-12-20), letra de 9 secciones con Verse 2 medio hablado y Bridge
+  hablado, cabecera fija con `Keep`. Las composiciones respetaron siempre `K:` y `Q:`. Pero salieron las 9 secciones en
+  orden solo 1 de 9 veces a 79 BPM y 1 de 36 a 92 BPM. El Bridge hablado casi siempre falta o sale como `interlude`, y a
+  veces el Verse 2 también. La que sí salió a 92 BPM trae una Intro de 50 s para una frase hablada, y el Outro (4
+  versos cantados) sin notas: en la toma, la voz calla desde 3:55.
 
 ## Gusto del dueño (por artista)
 

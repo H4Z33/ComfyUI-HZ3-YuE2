@@ -216,7 +216,19 @@ Lo medido y lo que el dueño corrigió, para no repetir errores. Fecha y fuente 
   hablado, cabecera fija con `Keep`. Las composiciones respetaron siempre `K:` y `Q:`. Pero salieron las 9 secciones en
   orden solo 1 de 9 veces a 79 BPM y 1 de 36 a 92 BPM. El Bridge hablado casi siempre falta o sale como `interlude`, y a
   veces el Verse 2 también. La que sí salió a 92 BPM trae una Intro de 50 s para una frase hablada, y el Outro (4
-  versos cantados) sin notas: en la toma, la voz calla desde 3:55.
+  versos cantados) sin notas.
+- **Por qué la letra, el ABC y lo cantado no coinciden** (misma canción, 2026-12-21; voces transcritas con Whisper
+  large-v3, tiempos con 1-2 s de error):
+  - YuE2 recibe siempre la letra completa y el ABC completo, por separado. El ABC solo fija cuánto dura cada sección;
+    nada amarra una sílaba a una nota ni una estrofa a sus compases.
+  - Con compases de sobra no espera: sigue con la letra. Toma 4: la Intro hablada acabó en 0:19, cantó el Verse 1 ahí
+    mismo, sobre silencios, y al llegar las notas del Verse 1 (0:49) ya iba al final del Chorus 1. Acabó toda la letra
+    en 2:52 y repitió el Outro hasta 3:49. (Antes se anotó que el Outro no se cantaba: era falso, se cantó antes.)
+  - Mover el inicio de una sección (arrastrar o `One bar earlier/later`) mueve solo el marcador del ABC: la letra se
+    queda con el nombre y las notas pasan a la sección vecina. De la toma 4 a la 13 los 102 compases son idénticos y
+    solo cambiaron los marcadores: el Verse 1 quedó con 0 notas para unas 80 sílabas, y el Verse 3 con 23 compases y 150
+    notas para unas 87. En la toma 13 el Verse 3 y el Bridge se cantan dos veces.
+  - El aviso de notas contra sílabas del Studio no sale en una sección sin notas, ni avisa de compases de sobra.
 
 ## Gusto del dueño (por artista)
 

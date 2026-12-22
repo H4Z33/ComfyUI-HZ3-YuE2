@@ -42,6 +42,9 @@ for a song editor on top of these nodes.
   `Terminar la canción aquí` ends the song at the cursor's bar: later bars, and sections left without any (with
   their lyrics), are removed, the old ABC kept in the versions. A section only cut short is not marked edited (its
   take still covers it) and the song fades out over its last second.
+  `Remove bars…` takes bars out of the middle of a section, from the cursor; the lyrics stay, and that section and the
+  ones after it lose their chosen take because their timing changed. Moving a section's start moves bars and notes,
+  never lyrics: a section flagged `no melody`, `N notes short/over` or `N bars to spare` is where they stopped matching.
 - `Generar canción` queues Generate Music Sections, KSampler (`dpmpp_2m`, 40 steps: as good as `dpm_2` in 79
   by ear and log-mel, 4x faster) and separation into lead and instrumental; the take is playable then. With
   `Harmonies` on, its Vocal Harmonizer voices follow as a job of their own, shown as in progress on their lanes.

@@ -229,6 +229,11 @@ Lo medido y lo que el dueño corrigió, para no repetir errores. Fecha y fuente 
     solo cambiaron los marcadores: el Verse 1 quedó con 0 notas para unas 80 sílabas, y el Verse 3 con 23 compases y 150
     notas para unas 87. En la toma 13 el Verse 3 y el Bridge se cantan dos veces.
   - El aviso de notas contra sílabas del Studio no sale en una sección sin notas, ni avisa de compases de sobra.
+    (Corregido el mismo día: ahora avisa de las dos cosas, y `Remove bars…` quita compases intermedios.)
+  - Toma 14 (rama «letra y melodia alineadas»): marcadores de vuelta en su melodía, Intro de 18 a 9 compases, Outro con
+    la segunda vuelta del Chorus 3, y notas parecidas a las sílabas en todo lo cantado. Mejora, pero no basta: la voz
+    entra 4-6 s antes en Verse 1 y Chorus 1, unos 20 s antes en Verse 3, el Bridge se dice dos veces y el Outro se
+    repite. Igualar notas y sílabas no obliga a YuE2 a esperar; se adelanta sobre todo tras las partes habladas.
 
 ## Gusto del dueño (por artista)
 

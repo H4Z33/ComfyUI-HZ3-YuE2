@@ -464,8 +464,8 @@ function trimmedFrom(original, abc) {
     && ["Vocal", "Ins"].every((voice) => after[voice].every((bar, index) => bar.replace(/-$/, "") === before[voice][index].replace(/-$/, "")));
 }
 
-// The song keeps its first `keep` bars: later bars and the sections (with their lyrics) left without any are removed.
-function truncateAbc(abc, keep) {
+// The score without its bars `from` to `to` (0-based, `to` not included); a section left without bars loses its marker.
+function removeBars(abc, from, to = Infinity) {
   const out = [];
   const counts = { Vocal: 0, Ins: 0 };
   let voice = null, switchLine = null, marker = null;
@@ -474,10 +474,12 @@ function truncateAbc(abc, keep) {
     if (/^V:\s*(Vocal|Ins)\s*$/.test(line.trim())) { voice = line.trim().slice(2).trim(); switchLine = line; continue; }
     if (voice && line.trim().endsWith("|") && !/^[A-Za-z]:/.test(line)) {
       const bars = barsByVoice(`V: ${voice}\n${line}`)[voice];
-      const kept = bars.slice(0, Math.max(0, keep - counts[voice]));
+      const first = counts[voice];
       counts[voice] += bars.length;
+      // The bar before the cut has nothing left to tie into.
+      const kept = bars.map((bar, index) => (first + index === from - 1 ? bar.replace(/-\s*$/, "") : bar))
+        .filter((_, index) => first + index < from || first + index >= to);
       if (!kept.length) continue;
-      if (counts[voice] >= keep) kept[kept.length - 1] = kept.at(-1).replace(/-\s*$/, "");
       if (marker) { out.push(marker); marker = null; }
       out.push(switchLine, kept.join("|") + "|");
       continue;
@@ -498,12 +500,36 @@ async function endSongHere() {
     lyrics = lyrics.slice(0, blocks[index].start) + lyrics.slice(blocks[index].end);
   }
   keepAbcVersion(project, `before ending the song at bar ${bar + 1}`, true);
-  project.abc = truncateAbc(project.abc, bar);
+  project.abc = removeBars(project.abc, bar);
   project.lyrics = lyrics.trimEnd() + "\n";
   writeForm();
   await refreshSections();
   await saveProject();
   status(`The song now ends at ${fmt(duration())}${removed.length ? ` · removed: ${removed.map((section) => section.name).join(", ")}` : ""}. The previous ABC is in the versions.`, 1);
+}
+
+// Bars taken out of the middle of a section, from the cursor. Everything after them moves earlier, so the takes chosen
+// from that section on no longer line up with the score: those sections are left without a take, to be sung again.
+async function removeSectionBars() {
+  readForm();
+  const index = sections.findIndex((section) => section.name === selected);
+  const { name, start_bar, end_bar } = editableSections()[index];
+  const bar = nearestBar(position());
+  if (bar < start_bar || bar > end_bar) throw new Error(`Put the cursor inside «${name}», on the first bar to remove.`);
+  const most = Math.min(end_bar - bar + 1, end_bar - start_bar);
+  if (!most) throw new Error(`«${name}» has only one bar. To remove the section, merge it with another one.`);
+  const typed = await askText("Remove bars", `How many bars of «${name}» to remove from ${fmt(barSeconds(bar))} (1 to ${most})? The lyrics stay. This section and the ones after it have to be sung again.`, String(most));
+  if (typed === null) return;
+  const count = Number(typed);
+  if (!Number.isInteger(count) || count < 1 || count > most) throw new Error(`Write a whole number from 1 to ${most}.`);
+  keepAbcVersion(project, `before removing ${count} bars of «${name}»`, true);
+  project.abc = removeBars(project.abc, bar, bar + count);
+  for (const section of sections.slice(index)) delete project.comp[section.name];
+  project.sectionOriginals[name] = null;  // its older version has another length: it stays in the history only
+  writeForm();
+  await refreshSections();
+  await saveProject();
+  status(`${count} bars removed from «${name}»: the song lasts ${fmt(duration())}. «Generate song» sings it with the new score.`, 1);
 }
 
 // A song cut inside its last section fades out over its last second instead of stopping dead.
@@ -2981,7 +3007,7 @@ function drawSections() {
     if (index > 0 && score) {
       const handle = document.createElement("div");
       handle.className = "handle";
-      handle.title = "Drag to move the start of the section (snaps to the bar)";
+      handle.title = "Drag to move the start of the section (snaps to the bar). Its bars and notes change section; the lyrics stay where they are.";
       handle.onmousedown = (event) => { event.preventDefault(); event.stopPropagation(); dragBoundary(index, body); };
       block.append(handle);
     }
@@ -2990,10 +3016,21 @@ function drawSections() {
 }
 
 // YuE2 lays the song's syllables on its notes in order: a section short of notes sings its leftover words on the
-// next section's melody, and spare notes get invented words. A free section (no notes) has no such limit.
+// next section's melody, and spare notes get invented words. Without notes only the time counts: YuE2 speaks about 4.6
+// syllables per second and does not wait for the next section, it goes on with the next lyrics.
 function melodyFit(section) {
   const { notes, syllables } = section;
-  if (!notes || !syllables) return null;
+  if (!syllables || /^\s*\([^)]*\)\s*$/.test(section.lyrics)) return null;
+  if (!notes) {
+    const seconds = section.end - section.start;
+    const spoken = syllables / 4.6;
+    if (seconds > spoken * 2 + 5) {
+      const spare = Math.floor((seconds - spoken * 1.25) / (seconds / section.bars));
+      return { label: `~${spare} bars to spare`, title: `The words take about ${Math.round(spoken)} s and the section lasts ${Math.round(seconds)} s without a melody: YuE2 does not wait, it goes on with the next section's lyrics. «Remove bars» shortens it.` };
+    }
+    if (sectionOriginal(section.name)?.kind === "free") return null;
+    return { label: "no melody", title: `${syllables} syllables and no notes: YuE2 speaks or improvises this section. Fine for spoken word. If it should be sung, its notes may be in the section next to it: moving a section's start moves the bars, not the lyrics.` };
+  }
   if (syllables > notes + 2) {
     return { label: `${syllables - notes} notes short`, title: `${notes} notes for about ${syllables} syllables: what does not fit is sung over the next section's melody. Give it more bars or notes, shorten the lyrics or leave it as free melody.` };
   }
@@ -4573,6 +4610,7 @@ async function init() {
   $("section-name").addEventListener("change", guard((event) => renameSection(event.target.value)));
   $("section-split").onclick = guard(splitSection);
   $("song-end").onclick = guard(endSongHere);
+  $("section-remove-bars").onclick = guard(removeSectionBars);
   $("section-merge").onclick = guard(mergeSection);
   $("section-earlier").onclick = guard(() => moveSectionStart(-1));
   $("section-later").onclick = guard(() => moveSectionStart(1));

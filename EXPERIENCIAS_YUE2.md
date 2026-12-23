@@ -234,6 +234,25 @@ Lo medido y lo que el dueño corrigió, para no repetir errores. Fecha y fuente 
     la segunda vuelta del Chorus 3, y notas parecidas a las sílabas en todo lo cantado. Mejora, pero no basta: la voz
     entra 4-6 s antes en Verse 1 y Chorus 1, unos 20 s antes en Verse 3, el Bridge se dice dos veces y el Outro se
     repite. Igualar notas y sílabas no obliga a YuE2 a esperar; se adelanta sobre todo tras las partes habladas.
+  - Toma 15 (2026-12-22): igual a la 14, pero cada sección se muestreó viendo la letra solo hasta ella misma y el ABC
+    completo. **No sirve:** balbucea al entrar (0:00-0:19), se atrasa en vez de adelantarse (Verse 1 en 0:50 y no en
+    0:23), repite versos y termina sin cantar el Chorus 3 ni el Outro. El código no se quedó en el nodo. Una sola toma.
+
+## Lo que midieron otros sobre YuE2 (leído 2026-12-22, sin comprobar aquí)
+
+- La guía oficial (`docs/generation.md`) dice que el compás, el tempo y las duraciones del ABC condicionan, pero no son
+  límites duros sobre el audio, y que no hay campo de cantante por sección. El CFG oficial con ABC es 1.0; el Studio usa 2.
+- `pytraveler/YuE2-ComfyUI` (activo, Apache-2.0): «male vocal» en el estilo dejó la voz de mujer en 6 de 6 canciones, y
+  mover las notas una octava la cambió en las 6. Un tramo vuelto a cantar no toma otro estilo: sigue con el que oye.
+  Ubica las secciones en el audio con la voz separada, y entre varias tomas elige la que canta más palabras.
+- LoRA instrumental de Mothersuperior: 17 de 17 canciones sin voz con `cot` full, AR a 1 y letra `[instrumental]` o solo
+  encabezados (medido por pytraveler). CC BY-NC.
+- «Music Circuit» (arXiv 2611.29475): el estilo se decide sobre todo al planear el ABC, no al cantar. Empujar el circuito
+  de género de voz sin texto acertó 38 de 64, contra 32 sin nada y 41 con texto: poco efecto.
+- `ntc-ai/yue2-particle-sliders`: 16 controles, entre ellos Female y Male, también como LoRA. Sus autores no validaron
+  canciones completas.
+- `goldhub/YuE2-RS-FTW-4.6B_v2`: YuE2 crecido a 38 capas. Pide un ComfyUI con el arreglo #18125 (el nuestro, del
+  2026-10-07, no lo tiene) y los LoRA de 28 capas no le quedan. CC BY-NC-SA.
 
 ## Gusto del dueño (por artista)
 

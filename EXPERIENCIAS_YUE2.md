@@ -265,6 +265,18 @@ Lo medido y lo que el dueño corrigió, para no repetir errores. Fecha y fuente 
     sin estrofas repetidas. El Outro necesitó 13 compases (6 y 10 lo cortaban): canta un verso cada 5 s. Falta el oído del
     dueño.
 
+- **Recortar por segundos no puede romper la frase musical** (dueño, 2026-12-23: el ABC recortado "no es mejor que el ABC
+  que ya teniamos, de hecho es muy simplon"). Su coro es de 8 compases (Em Am D7 G C B7 B7 Em): cuatro frases, una por
+  verso, con respuesta del instrumento. Los recortes de las tomas 16-21 lo dejaron en 4, sin C-B7-Em. Antes de quitar
+  compases cuenta frases contra versos; quita bloques repetidos o compases sobrantes al final, nunca media frase.
+  - Rama «ABC de la toma 13 sin repeticion»: los compases de la toma 13 tal cual, menos el bloque de 0:57 a 1:39 (16) y
+    el último del Verse 2. 85 compases, 3:42.
+  - Con ese ABC, que la voz se apure depende de la semilla. En la toma 22 el Verse 2 acababa antes que su sección, la voz
+    adelantó el coro y al final repitió letra. Quitado ese compás, 1 de 4 semillas del Chorus 2 (la 262) cantó cada verso
+    en sus 2 compases, y después el resto cayó en su sitio con las 3 semillas probadas.
+  - Método: `Regenerate section` en orden, varias semillas, transcribir por compás la voz separada, fijar la primera
+    versión que coincida y seguir con la sección siguiente. Falta el oído del dueño.
+
 ## Decoders: prueba a ciegas (2026-12-22, oído del dueño en monitores)
 
 - Mismos tokens y latentes, a -16 LUFS, letras sorteadas y claves abiertas después del segundo veredicto. El decoder

@@ -255,6 +255,16 @@ Lo medido y lo que el dueño corrigió, para no repetir errores. Fecha y fuente 
 - «Grano por grano», rama «recorte intro completa», toma 18 (2:36): con el recorte por segundos canta toda la letra una
   vez y en orden. Una Intro hablada con pausas necesitó 8 compases (21 s); con 7 se saltó la primera frase.
 
+- **El recorte no obliga a perder el inicio congelado** (dueño, 2026-12-23). En la toma 18 se volvió a muestrear todo y el
+  dueño la rechazó: "no se parece en nada a lo que ya teniamos"; "quitaste el cache congelado del inicio, eso fue
+  principalmente el problema, no el recorte". Su toma 13 tenía Intro, Verse 1 y Chorus 1 conservados, cantaban su letra
+  completa y en orden, y la Intro y el Verse 1 duraban lo mismo que en la 18. Antes de recortar: transcribe la toma del
+  dueño, conserva (🔒) desde el inicio todo lo que esté bien y recorta solo desde donde falla.
+  - Tomas 19-21 (rama «inicio toma 13 congelado»): esas tres secciones de la 13 y el resto recortado. Inicio parecido a
+    la 13 en 0.955 (mel; la 18, 0.50), y al exportar suena el propio audio de la 13. La letra sale completa, en orden y
+    sin estrofas repetidas. El Outro necesitó 13 compases (6 y 10 lo cortaban): canta un verso cada 5 s. Falta el oído del
+    dueño.
+
 ## Decoders: prueba a ciegas (2026-12-22, oído del dueño en monitores)
 
 - Mismos tokens y latentes, a -16 LUFS, letras sorteadas y claves abiertas después del segundo veredicto. El decoder

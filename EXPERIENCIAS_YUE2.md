@@ -240,6 +240,21 @@ Lo medido y lo que el dueño corrigió, para no repetir errores. Fecha y fuente 
     completo. **No sirve:** balbucea al entrar (0:00-0:19), se atrasa en vez de adelantarse (Verse 1 en 0:50 y no en
     0:23), repite versos y termina sin cantar el Chorus 3 ni el Outro. El código no se quedó en el nodo. Una sola toma.
 
+## Sonido de nuestras mezclas contra grabaciones comerciales (2026-12-22, medido; falta el oído del dueño)
+
+- Lo que se entrega hoy es la mezcla cruda con un limitador a -1 dBFS; nunca se ha masterizado.
+- 6 canciones nuestras contra 10 comerciales de la biblioteca del dueño (medianas; scripts en `scratch/mezcla/`):
+  - 1-2 kHz: 4 dB menos que las comerciales; 2-4 kHz: 2 dB menos. 20-60 Hz: 2.5 dB más.
+  - Más estrechas: los lados quedan 5 dB más abajo en 120-2000 Hz.
+  - Menos contraste entre partes: rango de sonoridad (LRA) 4.3 contra 7.6.
+  - Sin problema: volumen (-13 LUFS), transitorios, agudos y nivel de la voz contra la banda (4 nuestras contra 5).
+    La banda sí queda corta entre 250 y 2000 Hz: la voz la rebasa por 7-15 dB; en las comerciales, por 1-14.
+- Armonía (acordes oídos contra los del ABC, por compás; al azar acierta 21-33 %): NTP toma 24, 97 % con medio compás de
+  adelanto; Raúl, 77 % en su sitio; Inés, 69 %; Grano toma 18, 80 % con **dos compases de adelanto**. La banda se
+  adelanta junto con la voz: el arreglo es correcto, los tiempos del ABC no. Afinación y tempo de Grano 18: +1 cent, 92.3.
+- «Grano por grano», rama «recorte intro completa», toma 18 (2:36): con el recorte por segundos canta toda la letra una
+  vez y en orden. Una Intro hablada con pausas necesitó 8 compases (21 s); con 7 se saltó la primera frase.
+
 ## Decoders: prueba a ciegas (2026-12-22, oído del dueño en monitores)
 
 - Mismos tokens y latentes, a -16 LUFS, letras sorteadas y claves abiertas después del segundo veredicto. El decoder

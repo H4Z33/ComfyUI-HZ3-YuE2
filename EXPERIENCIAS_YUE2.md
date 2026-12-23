@@ -240,7 +240,20 @@ Lo medido y lo que el dueño corrigió, para no repetir errores. Fecha y fuente 
     completo. **No sirve:** balbucea al entrar (0:00-0:19), se atrasa en vez de adelantarse (Verse 1 en 0:50 y no en
     0:23), repite versos y termina sin cantar el Chorus 3 ni el Outro. El código no se quedó en el nodo. Una sola toma.
 
-## Fuentes externas sobre YuE2 (leídas 2026-12-22; nada de esto se ha probado aquí)
+## Decoders: prueba a ciegas (2026-12-22, oído del dueño en monitores)
+
+- Mismos tokens y latentes, a -16 LUFS, letras sorteadas y claves abiertas después del segundo veredicto. El decoder
+  normal repitió las dos tomas exactas (correlación 1.0). Audio y claves: `scratch/decoders/`.
+- «Volver en diciembre», toma 1: cadena 256 y normal a 32 bits, «con más profundidad»; x3 v2, «un poco más bassy»; en
+  general poca diferencia.
+- «El amor no es lo tuyo», toma 24: normal 32 bits («más pulido») > x3 v2 («profunda») > normal 16 bits («más bassy») >
+  cadena 256 («la más flat y un poco lejana»). Entre las tres primeras la diferencia «no es mucha».
+- **Se queda el decoder normal.** El normal a 16 y a 32 bits difieren 57-58 dB por debajo de la música, casi el mismo
+  audio, y aun así quedaron primero y tercero: el orden entre los tres primeros no es concluyente. Lo claro es el último:
+  la cadena 256 trae 3.4-3.7 dB menos en 60-100 Hz y unos 4 dB más de lados contra centro en las dos canciones.
+- Las líneas de 6 y 12 kHz casi desaparecen con la cadena 256 (menos de 1 dB), pero el dueño no las señaló en ninguna.
+
+## Fuentes externas sobre YuE2 (leídas 2026-12-22; lo de los decoders se probó, arriba)
 
 - **Decoders.** Todos usan los mismos latentes: no cambian modelo, tokens, voz ni LoRAs, solo el último paso.
   - `goldhub/YuE2-VAE-RS-x3` (Ruach Studio): reentrena el decoder contra un rizado de 100 Hz y líneas en 6 y 12 kHz del
@@ -251,7 +264,7 @@ Lo medido y lo que el dueño corrigió, para no repetir errores. Fecha y fuente 
   - `Mothersuperior/YuE2-Vae-merge-0.666`: mezcla del decoder normal y el legacy; sin mediciones publicadas.
   - Medido aquí en 5 mezclas nuestras (tomas 1 y 14 de Grano, piloto de Raúl y de Inés, toma 24 de NTP): exceso sobre las
     frecuencias vecinas de 1.7-6.0 dB en 6 kHz y 3.3-6.9 dB en 12 kHz, contra -1.8 a 2.6 en otras frecuencias. Existe,
-    pero es pequeño; falta saber si se oye.
+    pero es pequeño.
   - Nuestro ComfyUI decodifica en fp16 (`VAE load device ... dtype: torch.float16`). `--fp32-vae` lo cambia sin
     descargar nada; según Ruach el error de fp16 queda 38-40 dB bajo la música.
 - Licencia: m-a-p permite a creadores individuales publicar y monetizar canciones hechas con YuE2 (`MODEL_LICENSE` de

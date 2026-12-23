@@ -233,26 +233,32 @@ Lo medido y lo que el dueño corrigió, para no repetir errores. Fecha y fuente 
   - Toma 14 (rama «letra y melodia alineadas»): marcadores de vuelta en su melodía, Intro de 18 a 9 compases, Outro con
     la segunda vuelta del Chorus 3, y notas parecidas a las sílabas en todo lo cantado. Mejora, pero no basta: la voz
     entra 4-6 s antes en Verse 1 y Chorus 1, unos 20 s antes en Verse 3, el Bridge se dice dos veces y el Outro se
-    repite. Igualar notas y sílabas no obliga a YuE2 a esperar; se adelanta sobre todo tras las partes habladas.
+    repite. Se debía haber aplicado lo ya medido el 2026-10-22 (abajo, «Componer y estructura»): lo que cuenta son los
+    **segundos** que pide la letra, no igualar notas y sílabas. Con esa cuenta la toma 14 todavía tenía el doble de
+    compases de los necesarios en los coros y el Outro.
   - Toma 15 (2026-12-22): igual a la 14, pero cada sección se muestreó viendo la letra solo hasta ella misma y el ABC
     completo. **No sirve:** balbucea al entrar (0:00-0:19), se atrasa en vez de adelantarse (Verse 1 en 0:50 y no en
     0:23), repite versos y termina sin cantar el Chorus 3 ni el Outro. El código no se quedó en el nodo. Una sola toma.
 
-## Lo que midieron otros sobre YuE2 (leído 2026-12-22, sin comprobar aquí)
+## Fuentes externas sobre YuE2 (leídas 2026-12-22; nada de esto se ha probado aquí)
 
-- La guía oficial (`docs/generation.md`) dice que el compás, el tempo y las duraciones del ABC condicionan, pero no son
-  límites duros sobre el audio, y que no hay campo de cantante por sección. El CFG oficial con ABC es 1.0; el Studio usa 2.
-- `pytraveler/YuE2-ComfyUI` (activo, Apache-2.0): «male vocal» en el estilo dejó la voz de mujer en 6 de 6 canciones, y
-  mover las notas una octava la cambió en las 6. Un tramo vuelto a cantar no toma otro estilo: sigue con el que oye.
-  Ubica las secciones en el audio con la voz separada, y entre varias tomas elige la que canta más palabras.
-- LoRA instrumental de Mothersuperior: 17 de 17 canciones sin voz con `cot` full, AR a 1 y letra `[instrumental]` o solo
-  encabezados (medido por pytraveler). CC BY-NC.
-- «Music Circuit» (arXiv 2611.29475): el estilo se decide sobre todo al planear el ABC, no al cantar. Empujar el circuito
-  de género de voz sin texto acertó 38 de 64, contra 32 sin nada y 41 con texto: poco efecto.
-- `ntc-ai/yue2-particle-sliders`: 16 controles, entre ellos Female y Male, también como LoRA. Sus autores no validaron
-  canciones completas.
-- `goldhub/YuE2-RS-FTW-4.6B_v2`: YuE2 crecido a 38 capas. Pide un ComfyUI con el arreglo #18125 (el nuestro, del
-  2026-10-07, no lo tiene) y los LoRA de 28 capas no le quedan. CC BY-NC-SA.
+- **Decoders.** Todos usan los mismos latentes: no cambian modelo, tokens, voz ni LoRAs, solo el último paso.
+  - `goldhub/YuE2-VAE-RS-x3` (Ruach Studio): reentrena el decoder contra un rizado de 100 Hz y líneas en 6 y 12 kHz del
+    normal. Versiones x3 v1, v2, v3.1 y v3.2, y desde el 2026-12-13 la «cadena 256» (U1 + D256), que su autor prefirió
+    de oído en 18 de 19 y pone primera; x3_v2 es su opción neutra. Son mediciones y oído del propio autor. Costos que
+    declara en x3: menor fidelidad de onda (SI-SDR) y decodificar tarda el doble. Solo float32 y 60 cuadros de contexto
+    por lado. El cargador de VAE de ComfyUI no lo lee bien; trae sus propios nodos (la cadena 256, solo PyTorch).
+  - `Mothersuperior/YuE2-Vae-merge-0.666`: mezcla del decoder normal y el legacy; sin mediciones publicadas.
+  - Medido aquí en 5 mezclas nuestras (tomas 1 y 14 de Grano, piloto de Raúl y de Inés, toma 24 de NTP): exceso sobre las
+    frecuencias vecinas de 1.7-6.0 dB en 6 kHz y 3.3-6.9 dB en 12 kHz, contra -1.8 a 2.6 en otras frecuencias. Existe,
+    pero es pequeño; falta saber si se oye.
+  - Nuestro ComfyUI decodifica en fp16 (`VAE load device ... dtype: torch.float16`). `--fp32-vae` lo cambia sin
+    descargar nada; según Ruach el error de fp16 queda 38-40 dB bajo la música.
+- Licencia: m-a-p permite a creadores individuales publicar y monetizar canciones hechas con YuE2 (`MODEL_LICENSE` de
+  GitHub, 2026-09-16), y Ruach extiende ese permiso a sus decoders. Los LoRA de terceros van aparte.
+- Lo demás que se encontró ya se sabía aquí: la octava decide el registro (2026-10-02), el estilo no elige la voz, la
+  historia la amarra, el CFG 1.0 y 3.0 ya se oyeron (2026-11-08), y volver a cantar en automático es una idea descartada
+  en `DISENO_STUDIO.md` §4. El dueño no ve necesario cambiar de modelo (2026-12-22).
 
 ## Gusto del dueño (por artista)
 
